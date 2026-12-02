@@ -92,11 +92,11 @@
     display: flex; gap: 20px; align-items: center;
     background: var(--panel); border: 1px solid var(--line);
     border-radius: 20px; padding: 24px 26px;
-    color: inherit; text-decoration: none;
+    color: inherit; text-decoration: none; position: relative;
     box-shadow: var(--shadow);
     transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
   }
-  a.card:hover { box-shadow: var(--shadow-hover); border-color: var(--line-strong); transform: translateY(-2px); }
+  .card:hover { box-shadow: var(--shadow-hover); border-color: var(--line-strong); transform: translateY(-2px); }
   .card img.icon {
     flex: 0 0 auto; width: 76px; height: 76px; border-radius: 18px; display: block;
     box-shadow: 0 1px 0 rgba(255,255,255,0.06), 0 8px 20px rgba(16,24,40,0.22);
@@ -110,6 +110,10 @@
     background: var(--chip-bg); border-radius: 6px; padding: 3px 9px;
   }
   .card .meta { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
+  /* The store link covers the whole card; the privacy link sits above it. */
+  .card a.meta::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  .card a.meta:hover { text-decoration: none; }
+  .card a.privacy { position: relative; z-index: 1; font-size: 0.86rem; color: var(--muted); }
 
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
@@ -119,8 +123,6 @@
     margin-top: 30px; padding: 28px 0 60px; border-top: 1px solid var(--line);
     color: var(--muted); font-size: 0.88rem; text-align: center;
   }
-  footer .legal { margin-top: 8px; }
-  footer .legal a { color: var(--muted); margin: 0 10px; }
 </style>
 </head>
 <body>
@@ -144,50 +146,50 @@
          manifest (splatterflow/apps), so a new app appears here when its entry goes active. -->
     <div class="cards" id="cards">
 
-      <a class="card" href="https://apps.apple.com/app/id6839618249">
+      <div class="card">
         <img class="icon" src="assets/slowdrip-icon.png" alt="Slow Drip icon">
         <div class="body">
           <h3>Slow Drip</h3>
           <p>See how much caffeine is still in your body and when you will be clear to sleep. Log coffee, tea and energy drinks in one tap — your log stays on your iPhone.</p>
-          <div class="meta-row"><span class="platform">iPhone</span><span class="meta">App Store ›</span></div>
+          <div class="meta-row"><span class="platform">iPhone</span><a class="meta" href="https://apps.apple.com/app/id6839618249">App Store ›</a><a class="privacy" href="SlowDrip/privacy-policy.html">Privacy</a></div>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="https://apps.apple.com/app/id6827105990">
+      <div class="card">
         <img class="icon" src="assets/thaw-icon.png" alt="Thaw icon">
         <div class="body">
           <h3>Thaw</h3>
           <p>Something to say when a conversation stalls. Hundreds of icebreakers and conversation threads for dates, dinners, and new friends — all on-device.</p>
-          <div class="meta-row"><span class="platform">iPhone</span><span class="meta">App Store ›</span></div>
+          <div class="meta-row"><span class="platform">iPhone</span><a class="meta" href="https://apps.apple.com/app/id6827105990">App Store ›</a><a class="privacy" href="Thaw/privacy-policy.html">Privacy</a></div>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="https://apps.apple.com/us/app/db-meter-decibel-sound-level/id6767850405">
+      <div class="card">
         <img class="icon" src="assets/dbmeter-icon.png" alt="dB Meter icon">
         <div class="body">
           <h3>dB Meter</h3>
           <p>A precise, beautifully designed decibel sound-level meter. Measure, log, and protect your hearing — all on-device.</p>
-          <div class="meta-row"><span class="platform">iPhone</span><span class="meta">App Store ›</span></div>
+          <div class="meta-row"><span class="platform">iPhone</span><a class="meta" href="https://apps.apple.com/us/app/db-meter-decibel-sound-level/id6767850405">App Store ›</a><a class="privacy" href="dBMeter/privacy-policy.html">Privacy</a></div>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="https://apps.apple.com/us/app/id6817729976">
+      <div class="card">
         <img class="icon" src="assets/practicekit-icon.png" alt="Practice Kit icon">
         <div class="body">
           <h3>Practice Kit</h3>
           <p>A metronome and chromatic tuner for musicians. Keep time, tune up, and practice better — in one clean kit.</p>
-          <div class="meta-row"><span class="platform">Mac · iPhone</span><span class="meta">App Store ›</span></div>
+          <div class="meta-row"><span class="platform">Mac · iPhone</span><a class="meta" href="https://apps.apple.com/us/app/id6817729976">App Store ›</a><a class="privacy" href="PracticeKit/privacy-policy.html">Privacy</a></div>
         </div>
-      </a>
+      </div>
 
-      <a class="card" href="https://www.jobsnail.app">
+      <div class="card">
         <img class="icon" src="assets/jobsnail-icon.png" alt="JobSnail icon">
         <div class="body">
           <h3>JobSnail</h3>
           <p>A job application tracker — manage applications and interviews, track progress, and stay organized through your search.</p>
-          <div class="meta-row"><span class="platform">Mac · iPhone · Web</span><span class="meta">jobsnail.app ›</span></div>
+          <div class="meta-row"><span class="platform">Mac · iPhone · Web</span><a class="meta" href="https://www.jobsnail.app">jobsnail.app ›</a><a class="privacy" href="https://jobsnail.github.io/privacy.html">Privacy</a></div>
         </div>
-      </a>
+      </div>
 
     </div>
   </section>
@@ -201,12 +203,6 @@
 
   <footer>
     &copy; 2026 Splatterflow. All rights reserved.
-    <div class="legal" id="legal">
-      <a href="SlowDrip/privacy-policy.html">Slow Drip Privacy</a>
-      <a href="Thaw/privacy-policy.html">Thaw Privacy</a>
-      <a href="dBMeter/privacy-policy.html">dB Meter Privacy</a>
-      <a href="PracticeKit/privacy-policy.html">Practice Kit Privacy</a>
-    </div>
   </footer>
 
 </div>
@@ -227,8 +223,8 @@
   function card(app) {
     const web = app.web || {};
     const name = web.name || app.name;
-    const a = el('a', 'card');
-    a.href = web.url || 'https://apps.apple.com/app/id' + app.appStoreId;
+    const a = el('div', 'card');
+    const href = web.url || 'https://apps.apple.com/app/id' + app.appStoreId;
     const img = el('img', 'icon');
     img.alt = name + ' icon';
     img.src = 'assets/' + app.id + '-icon.png';
@@ -239,7 +235,8 @@
     const platforms = Object.keys(LABEL).filter(p => (app.platforms || ['ios']).includes(p)).map(p => LABEL[p]);
     const row = el('div', 'meta-row');
     row.append(el('span', 'platform', platforms.join(' · ')),
-               el('span', 'meta', (web.url ? new URL(web.url).hostname.replace(/^www\./, '') : 'App Store') + ' ›'));
+               Object.assign(el('a', 'meta', (web.url ? new URL(web.url).hostname.replace(/^www\./, '') : 'App Store') + ' ›'), { href }));
+    if (web.privacy) row.append(Object.assign(el('a', 'privacy', 'Privacy'), { href: web.privacy }));
     body.append(row);
     a.append(img, body);
     return a;
@@ -250,12 +247,6 @@
       const apps = (m.apps || []).filter(a => a.active !== false).reverse();
       if (!apps.length) return;
       document.getElementById('cards').replaceChildren(...apps.map(card));
-      const legal = apps.filter(a => a.web && a.web.privacy).map(a => {
-        const l = el('a', null, (a.web.name || a.name) + ' Privacy');
-        l.href = a.web.privacy;
-        return l;
-      });
-      if (legal.length) document.getElementById('legal').replaceChildren(...legal);
     })
     .catch(() => {});
 </script>
