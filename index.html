@@ -185,7 +185,7 @@
         <div class="body">
           <h3>JobSnail</h3>
           <p>A job application tracker — manage applications and interviews, track progress, and stay organized through your search.</p>
-          <div class="meta-row"><span class="platform">Mac · iPhone</span><span class="meta">jobsnail.app ›</span></div>
+          <div class="meta-row"><span class="platform">Mac · iPhone · Web</span><span class="meta">jobsnail.app ›</span></div>
         </div>
       </a>
 
@@ -235,7 +235,8 @@
     img.onerror = () => { img.onerror = null; if (app.iconURL) img.src = app.iconURL; };
     const body = el('div', 'body');
     body.append(el('h3', null, name), el('p', null, web.description || app.tagline || ''));
-    const platforms = (app.platforms || ['ios']).map(p => p === 'mac' ? 'Mac' : 'iPhone').sort();
+    const LABEL = { mac: 'Mac', ios: 'iPhone', web: 'Web' };
+    const platforms = Object.keys(LABEL).filter(p => (app.platforms || ['ios']).includes(p)).map(p => LABEL[p]);
     const row = el('div', 'meta-row');
     row.append(el('span', 'platform', platforms.join(' · ')),
                el('span', 'meta', (web.url ? new URL(web.url).hostname.replace(/^www\./, '') : 'App Store') + ' ›'));
